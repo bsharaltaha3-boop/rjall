@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منظومة متابعة رجال الفجر — مؤسسة صروح مكين التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #243b66;
+      --navy-dark: #1c2f52;
+      --gold: #e0be7c;
+      --gold-border: #cca45a;
+      --green: #16794c;
+      --green-bg: #e7f6ee;
+      --red: #b92222;
+      --red-bg: #fdeaea;
+      --slate: #25343d;
+      --muted: #5a6b78;
+      --bg: #eef2f6;
+      --white: #ffffff;
+      --border: #d5dfe9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      padding: 12px 10px 44px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* لوحة الإعدادات الرئيسية */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(36, 59, 102, 0.06);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-head h1 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .save-status {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid #bce4ce;
+      padding: 4px 10px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* مفتاح التبديل بين اسم المسجد أو اسم الحلقة */
+    .mode-switch-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: #f6f8fb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .mode-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-switch-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      background: #e4ebf2;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-pill {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 14px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .mode-pill.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 1px 4px rgba(36, 59, 102, 0.22);
+    }
+
+    .grid-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field input,
+    .field textarea {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9fbfd;
+      color: var(--slate);
+      outline: none;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      border: none;
+      border-radius: 8px;
+      padding: 8.5px 14px;
+      font-size: 12.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-gold { background: var(--gold-border); color: var(--white); }
+    .btn-green { background: var(--green); color: var(--white); }
+    .btn-soft { background: #edf2f7; color: var(--navy); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #f5c2c2; }
+
+    /* قسم النسخ الاحتياطي القابل للطي */
+    details.backup-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+
+    details.backup-box summary {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .backup-content {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .backup-content p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* التبويبات الرئيسية (الجماعي / الفردي) */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 2px 8px rgba(36, 59, 102, 0.05);
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 2px 8px rgba(36, 59, 102, 0.22);
+    }
+
+    .tab-btn span.badge {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.18);
+      color: inherit;
+    }
+
+    .tab-btn:not(.active) span.badge {
+      background: #e9eff5;
+      color: var(--navy);
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    /* شريط التحديد السريع للأيام */
+    .quick-days-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(36, 59, 102, 0.04);
+    }
+
+    .quick-days-label {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-days-label span.sub {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .quick-days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 720px) {
+      .quick-days-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .qday-btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #f9fbfd;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .qday-btn small {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .qday-btn.all-checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .qday-btn.all-checked small {
+      color: #d7f5e5;
+    }
+
+    .qday-btn.partial {
+      background: #eef8f2;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* البطاقة الجماعية الموحدة */
+    .board-card {
+      background: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px rgba(36, 59, 102, 0.08);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 3px solid var(--gold-border);
+      min-height: 76px;
+    }
+
+    .board-header-main {
+      flex: 1;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .board-header-main h2 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .board-header-main p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .board-logo-box {
+      background: var(--white);
+      border-right: 3px solid var(--gold-border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .board-logo-box svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .board-logo-text {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .board-meta {
+      background: #f5f7fa;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .board-meta span strong {
+      color: #8f6c27;
+      margin-left: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.track-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+
+    .track-table th,
+    .track-table td {
+      border: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .track-table thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      user-select: none;
+    }
+
+    .track-table thead th.day-th {
+      cursor: pointer;
+      width: 56px;
+    }
+
+    .track-table thead th.day-th:hover {
+      background: #1a2d50;
+    }
+
+    .track-table thead th.day-th small {
+      display: block;
+      font-size: 9.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .track-table tbody tr:nth-child(even) {
+      background: #f9fbfd;
+    }
+
+    .track-table td.num-cell {
+      width: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .track-table td.name-cell {
+      text-align: right;
+      padding: 7px 11px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #182433;
+      min-width: 165px;
+    }
+
+    .track-table td.day-cell {
+      padding: 5px 3px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.5px dashed #c4d0dc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: transparent;
+      background: var(--white);
+      transition: all 0.12s;
+    }
+
+    .day-cell.checked .check-circle {
+      background: #def5e8;
+      border: 2px solid var(--green);
+      color: var(--green);
+    }
+
+    .track-table td.total-cell {
+      width: 76px;
+      padding: 5px;
+    }
+
+    .total-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      background: #eef2f6;
+      color: var(--muted);
+    }
+
+    .total-pill.has-days {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .total-pill.full-days {
+      background: var(--gold-border);
+      color: var(--white);
+    }
+
+    .track-table td.action-cell {
+      width: 76px;
+      padding: 4px;
+    }
+
+    .mini-dl-btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: #edf2f7;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-dl-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .track-table tfoot td {
+      background: #eef3f8;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      padding: 7px 4px;
+    }
+
+    .board-footer {
+      background: #f5f7fa;
+      border-top: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--navy-dark);
+    }
+
+    .board-footer .tip-label {
+      color: #8f6c27;
+      font-weight: 800;
+    }
+
+    /* شريط تصدير الجماعي */
+    .action-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .action-bar span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* معاينة الصورة الجماعية */
+    .preview-panel {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .preview-panel.show {
+      display: block;
+    }
+
+    .preview-panel p {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .preview-panel img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* شبكة البطاقات الفردية */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .student-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 10px rgba(36, 59, 102, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .student-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-name {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .days-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+
+    .preview-wrap {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .day-toggles {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .day-btn {
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #groupView {
+        display: flex !important;
+      }
+      #cardsView {
+        display: none !important;
+      }
+      .board-card {
+        box-shadow: none;
+        border-radius: 6px;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      table.track-table {
+        min-width: 100%;
+      }
+      .track-table thead th.day-th small,
+      .track-table th.no-print-col,
+      .track-table td.no-print-col {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- لوحة الإعدادات الموحدة -->
+    <section class="panel no-print">
+      <div class="panel-head">
+        <h1>منظومة متابعة رجال الفجر — مؤسسة صروح مكين التعليمية</h1>
+        <span class="save-status" id="saveStatus">✓ محفوظ تلقائياً</span>
+      </div>
+
+      <div class="mode-switch-wrap">
+        <div class="mode-left">
+          <span class="mode-switch-label">إظهار في البطاقة الجماعية والفردية:</span>
+          <div class="mode-pills" role="group">
+            <button type="button" class="mode-pill active" id="modeMosqueBtn" onclick="setPlaceType('mosque')">اسم المسجد</button>
+            <button type="button" class="mode-pill" id="modeHalaqaBtn" onclick="setPlaceType('halaqa')">اسم الحلقة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-fields">
+        <div class="field">
+          <label for="placeInput" id="placeInputLabel">اسم المسجد</label>
+          <input id="placeInput" type="text" value="زيد بن حارثة" placeholder="اكتب اسم المسجد..." oninput="onPlaceInput()" />
+        </div>
+        <div class="field">
+          <label for="supervisorInput">اسم المشرف</label>
+          <input id="supervisorInput" type="text" value="بشر الطه" oninput="saveAndRender()" />
+        </div>
+        <div class="field">
+          <label for="tipInput">النصيحة أسفل البطاقات</label>
+          <input id="tipInput" type="text" value="نم مبكراً لتفوز ببركة الفجر ونور اليوم" oninput="saveAndRender()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="namesArea">قائمة أسماء رجال الفجر (الصق الأسماء هنا — كل اسم في سطر مستقل)</label>
+        <textarea id="namesArea" placeholder="انسخ قائمة أسماء الطلاب والصقها هنا..."></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-navy" onclick="applyNames(false)">تحديث الأسماء (مع حفظ الصح السابق)</button>
+        <button class="btn btn-gold" onclick="applyNames(true)">تحديث الأسماء + صح للكل على اليوم 1</button>
+        <button class="btn btn-danger" onclick="clearAllChecks()">تصفير جميع علامات الصح</button>
+      </div>
+
+      <!-- النسخ الاحتياطي لضمان عدم ضياع الشغل بين الأجهزة أو التطبيقات -->
+      <details class="backup-box">
+        <summary>النسخ الاحتياطي والاستعادة (لحفظ شغلك أو نقله لجهاز آخر)</summary>
+        <div class="backup-content">
+          <p>شغلك يُحفظ تلقائياً في المتصفح كلما وضعت علامة صح. للاحتياط الإضافي يمكنك تنزيل ملف نسخة احتياطية أو نسخ كود الحفظ وإرساله لنفسك على واتساب، ثم استعادته بأي وقت:</p>
+          <div class="btn-row" style="margin-top: 0;">
+            <button class="btn btn-soft" onclick="exportBackupFile()">تنزيل ملف حفظ (JSON)</button>
+            <button class="btn btn-soft" onclick="document.getElementById('backupFileInput').click()">استعادة من ملف حفظ</button>
+            <button class="btn btn-soft" onclick="copyBackupCode()">نسخ كود الحفظ السريع</button>
+            <button class="btn btn-soft" onclick="restoreBackupCode()">لصق واستعادة كود الحفظ</button>
+            <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none" onchange="importBackupFile(event)" />
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- شريط التبديل بين المتابعة الجماعية والبطاقات الفردية -->
+    <nav class="main-tabs no-print">
+      <button class="tab-btn active" id="tabGroupBtn" onclick="switchTab('group')">
+        المتابعة الجماعية (الجدول الموحد)
+      </button>
+      <button class="tab-btn" id="tabCardsBtn" onclick="switchTab('cards')">
+        البطاقات الفردية (لكل طالب) <span class="badge" id="cardsTabBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- ================= تبويب 1: المتابعة الجماعية ================= -->
+    <div class="tab-view active" id="groupView">
+      <section class="quick-days-box no-print">
+        <div class="quick-days-label">
+          <span>تحديد سريع ليوم كامل (يضع ✓ لجميع الرجال دفعة واحدة):</span>
+          <span class="sub">بعدها اضغط على خانة أي طالب لم يحضر لإزالة ✓ عنه</span>
+        </div>
+        <div class="quick-days-grid" id="quickDaysGrid"></div>
+      </section>
+
+      <section class="action-bar no-print">
+        <span>تصدير جدول المتابعة الجماعية:</span>
+        <div class="btn-row" style="margin-top: 0;">
+          <button class="btn btn-green" onclick="exportGroupImage(true)">تنزيل صورة الجدول (PNG)</button>
+          <button class="btn btn-soft" onclick="exportGroupImage(false)">عرض الصورة للحفظ بالضغط المطوّل</button>
+          <button class="btn btn-navy" onclick="window.print()">طباعة / PDF</button>
+        </div>
+      </section>
+
+      <section class="board-card" id="boardCard">
+        <div class="board-header">
+          <div class="board-header-main">
+            <h2>بطاقة متابعة رجال الفجر</h2>
+            <p id="headerSubtitle">تحدي 10 أيام • مسجد زيد بن حارثة</p>
+          </div>
+          <div class="board-logo-box">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="شعار مكين">
+              <path d="M 87.5 56 L 87.5 29.1 A 72 72 0 0 0 73.03 166.76" fill="none" stroke="#243b66" stroke-width="15" stroke-linejoin="round" stroke-linecap="butt" />
+              <path d="M 112.5 56 L 112.5 29.1 A 72 72 0 0 1 169.86 82.58" fill="none" stroke="#243b66" stroke-width="15" stroke-linejoin="round" stroke-linecap="butt" />
+              <path d="M 169.86 117.42 A 72 72 0 0 1 126.97 166.76" fill="none" stroke="#243b66" stroke-width="15" stroke-linejoin="round" stroke-linecap="butt" />
+              <rect x="30" y="93.5" width="38" height="13" fill="#243b66" />
+              <circle cx="100" cy="100" r="28" fill="none" stroke="#243b66" stroke-width="13" />
+              <circle cx="100" cy="100" r="14" fill="#e0be7c" />
+              <circle cx="172" cy="100" r="8.2" fill="#e0be7c" />
+              <circle cx="89.5" cy="171.2" r="8" fill="#e0be7c" />
+              <circle cx="110.5" cy="171.2" r="8" fill="#e0be7c" />
+            </svg>
+            <div class="board-logo-text">مؤسسة<br />صروح مكين<br />التعليمية</div>
+          </div>
+        </div>
+
+        <div class="board-meta">
+          <span><strong id="metaPlaceLabel">المسجد:</strong> <span id="metaPlaceValue">زيد بن حارثة</span></span>
+          <span><strong>عدد الرجال:</strong> <span id="metaCount">0</span></span>
+          <span><strong>المشرف:</strong> <span id="metaSupervisor">بشر الطه</span></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="track-table">
+            <thead>
+              <tr id="tableHeadRow"></tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+            <tfoot>
+              <tr id="tableFootRow"></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="board-footer">
+          <span><span class="tip-label">نصيحة:</span> <span id="footerTip">نم مبكراً لتفوز ببركة الفجر ونور اليوم</span></span>
+          <span><strong>المشرف:</strong> <span id="footerSupervisor">بشر الطه</span></span>
+        </div>
+      </section>
+
+      <section class="preview-panel no-print" id="previewPanel">
+        <p>الصورة جاهزة بدقة عالية — اضغط مطولاً على الصورة لحفظها على الهاتف أو أرسلها مباشرة للواتساب</p>
+        <img id="exportedImg" alt="بطاقة متابعة رجال الفجر" />
+      </section>
+    </div>
+
+    <!-- ================= تبويب 2: البطاقات الفردية ================= -->
+    <div class="tab-view no-print" id="cardsView">
+      <section class="action-bar">
+        <span>جميع البطاقات الفردية متزامنة تلقائياً مع جدول المتابعة الجماعية:</span>
+        <button class="btn btn-navy" onclick="downloadAllIndividualCards()">تحميل جميع البطاقات الفردية (PNG)</button>
+      </section>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'makin_fajr_unified_system_v1';
+    const DAYS = 10;
+
+    const DEFAULT_NAMES = [
+      'أحمد قشلوعة',
+      'ليث ناطور',
+      'زهير شعيب',
+      'معاوية سليمان عوض',
+      'صفوان جريد',
+      'عمر الشامي'
+    ];
+
+    let activeTab = 'group';
+    let cardsRenderedOnce = false;
+
+    let state = {
+      placeType: 'mosque', // 'mosque' أو 'halaqa'
+      mosque: 'زيد بن حارثة',
+      halaqa: 'معاذ بن جبل',
+      supervisor: 'بشر الطه',
+      tip: 'نم مبكراً لتفوز ببركة الفجر ونور اليوم',
+      students: DEFAULT_NAMES.map(name => ({ name, days: [1] }))
+    };
+
+    // ===== الحفظ والاستعادة التلقائية =====
+    function updateSaveBadge(msg) {
+      const el = document.getElementById('saveStatus');
+      if (!el) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      el.textContent = msg || `✓ تم الحفظ تلقائياً (${hh}:${mm})`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('makin_fajr_group_tracker_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.students) && parsed.students.length) {
+          state = {
+            placeType: parsed.placeType === 'halaqa' ? 'halaqa' : 'mosque',
+            mosque: parsed.mosque ?? 'زيد بن حارثة',
+            halaqa: parsed.halaqa ?? 'معاذ بن جبل',
+            supervisor: parsed.supervisor ?? 'بشر الطه',
+            tip: parsed.tip ?? 'نم مبكراً لتفوز ببركة الفجر ونور اليوم',
+            students: parsed.students.map(s => ({
+              name: String(s.name || '').trim(),
+              days: Array.isArray(s.days) ? s.days.filter(d => d >= 1 && d <= DAYS) : []
+            })).filter(s => s.name)
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveBadge();
+      } catch (e) {
+        updateSaveBadge('⚠ استخدم النسخ الاحتياطي للحفظ');
+      }
+    }
+
+    function exportBackupFile() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.download = `نسخة_حفظ_رجال_الفجر_${dateStr}.json`;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function importBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyImportedObject(JSON.parse(reader.result));
+          alert('تمت استعادة البيانات بنجاح!');
+        } catch (e) {
+          alert('تعذّر قراءة ملف الحفظ، تأكد أنه ملف صحيح.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function copyBackupCode() {
+      const json = JSON.stringify(state);
+      const encoded = btoa(unescape(encodeURIComponent(json)));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(encoded).then(() => {
+          alert('تم نسخ كود الحفظ! الصقه في رسائلك المحفوظة على واتساب أو الملاحظات.');
+        }).catch(() => {
+          prompt('انسخ كود الحفظ التالي واحتفظ به:', encoded);
+        });
+      } else {
+        prompt('انسخ كود الحفظ التالي واحتفظ به:', encoded);
+      }
+    }
+
+    function restoreBackupCode() {
+      const code = prompt('الصق كود الحفظ السريع هنا:');
+      if (!code || !code.trim()) return;
+      try {
+        const raw = code.trim();
+        const jsonStr = raw.startsWith('{') ? raw : decodeURIComponent(escape(atob(raw)));
+        applyImportedObject(JSON.parse(jsonStr));
+        alert('تمت استعادة شغلك بنجاح!');
+      } catch (e) {
+        alert('الكود غير صحيح، تأكد من نسخه بالكامل.');
+      }
+    }
+
+    function applyImportedObject(parsed) {
+      if (!parsed || !Array.isArray(parsed.students)) throw new Error('Invalid');
+      state = {
+        placeType: parsed.placeType === 'halaqa' ? 'halaqa' : 'mosque',
+        mosque: parsed.mosque ?? 'زيد بن حارثة',
+        halaqa: parsed.halaqa ?? 'معاذ بن جبل',
+        supervisor: parsed.supervisor ?? 'بشر الطه',
+        tip: parsed.tip ?? 'نم مبكراً لتفوز ببركة الفجر ونور اليوم',
+        students: parsed.students
+      };
+      syncControlsFromState();
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    // ===== التبديل بين التبويبات =====
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabGroupBtn').classList.toggle('active', tab === 'group');
+      document.getElementById('tabCardsBtn').classList.toggle('active', tab === 'cards');
+      document.getElementById('groupView').classList.toggle('active', tab === 'group');
+      document.getElementById('cardsView').classList.toggle('active', tab === 'cards');
+
+      if (tab === 'cards' && !cardsRenderedOnce) {
+        renderAllIndividualCards();
+      }
+    }
+
+    // ===== المسجد أو الحلقة =====
+    function getActivePlaceInfo() {
+      const isHalaqa = state.placeType === 'halaqa';
+      const rawVal = (isHalaqa ? state.halaqa : state.mosque).trim();
+      const label = isHalaqa ? 'الحلقة' : 'المسجد';
+      const prefix = isHalaqa ? 'حلقة' : 'مسجد';
+      const subtitlePart = rawVal
+        ? (rawVal.startsWith(prefix) ? rawVal : `${prefix} ${rawVal}`)
+        : '';
+      return {
+        isHalaqa,
+        label,
+        value: rawVal || '—',
+        rawVal,
+        subtitle: subtitlePart ? `تحدي 10 أيام • ${subtitlePart}` : 'تحدي 10 أيام'
+      };
+    }
+
+    function setPlaceType(type) {
+      state.placeType = type === 'halaqa' ? 'halaqa' : 'mosque';
+      syncPlaceControls();
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    function syncPlaceControls() {
+      const isHalaqa = state.placeType === 'halaqa';
+      document.getElementById('modeMosqueBtn').classList.toggle('active', !isHalaqa);
+      document.getElementById('modeHalaqaBtn').classList.toggle('active', isHalaqa);
+      document.getElementById('placeInputLabel').textContent = isHalaqa ? 'اسم الحلقة' : 'اسم المسجد';
+
+      const input = document.getElementById('placeInput');
+      input.placeholder = isHalaqa ? 'اكتب اسم الحلقة...' : 'اكتب اسم المسجد...';
+      input.value = isHalaqa ? state.halaqa : state.mosque;
+    }
+
+    function syncControlsFromState() {
+      syncPlaceControls();
+      document.getElementById('supervisorInput').value = state.supervisor;
+      document.getElementById('tipInput').value = state.tip;
+      document.getElementById('namesArea').value = state.students.map(s => s.name).join('\n');
+    }
+
+    function onPlaceInput() {
+      const val = document.getElementById('placeInput').value;
+      if (state.placeType === 'halaqa') state.halaqa = val;
+      else state.mosque = val;
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    function saveAndRender() {
+      state.supervisor = document.getElementById('supervisorInput').value.trim() || 'بشر الطه';
+      state.tip = document.getElementById('tipInput').value.trim() || 'نم مبكراً لتفوز ببركة الفجر ونور اليوم';
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    // ===== إدارة الأسماء والحضور =====
+    function parseNamesText(text) {
+      return text
+        .split(/[\n،,]+/)
+        .map(s => s.replace(/^[\s\-•\d.)]+/, '').trim())
+        .filter(Boolean);
+    }
+
+    function applyNames(checkDayOneForAll) {
+      const list = parseNamesText(document.getElementById('namesArea').value);
+      if (!list.length) return;
+
+      const oldMap = new Map();
+      state.students.forEach(st => oldMap.set(st.name, new Set(st.days)));
+
+      state.students = list.map(name => {
+        const prev = oldMap.has(name) ? new Set(oldMap.get(name)) : new Set();
+        if (checkDayOneForAll) prev.add(1);
+        return { name, days: Array.from(prev).sort((a, b) => a - b) };
+      });
+
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    function toggleDayForAll(dayNum) {
+      if (!state.students.length) return;
+      const allChecked = state.students.every(st => st.days.includes(dayNum));
+
+      state.students.forEach(st => {
+        const set = new Set(st.days);
+        if (allChecked) set.delete(dayNum);
+        else set.add(dayNum);
+        st.days = Array.from(set).sort((a, b) => a - b);
+      });
+
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    function toggleStudentDay(studentIdx, dayNum) {
+      const st = state.students[studentIdx];
+      if (!st) return;
+      const set = new Set(st.days);
+      if (set.has(dayNum)) set.delete(dayNum);
+      else set.add(dayNum);
+      st.days = Array.from(set).sort((a, b) => a - b);
+
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') updateSingleIndividualCard(studentIdx);
+      else cardsRenderedOnce = false;
+    }
+
+    function clearAllChecks() {
+      if (!confirm('هل تريد تصفير جميع علامات الصح لجميع الطلاب؟')) return;
+      state.students.forEach(st => { st.days = []; });
+      saveState();
+      renderGroupView();
+      if (activeTab === 'cards') renderAllIndividualCards();
+      else cardsRenderedOnce = false;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ===== عرض جدول المتابعة الجماعية =====
+    function renderGroupView() {
+      const place = getActivePlaceInfo();
+      const totalStudents = state.students.length;
+
+      document.getElementById('cardsTabBadge').textContent = totalStudents;
+      document.getElementById('headerSubtitle').textContent = place.subtitle;
+      document.getElementById('metaPlaceLabel').textContent = `${place.label}:`;
+      document.getElementById('metaPlaceValue').textContent = place.value;
+      document.getElementById('metaCount').textContent = totalStudents;
+      document.getElementById('metaSupervisor').textContent = state.supervisor;
+      document.getElementById('footerTip').textContent = state.tip;
+      document.getElementById('footerSupervisor').textContent = state.supervisor;
+
+      const quickGrid = document.getElementById('quickDaysGrid');
+      quickGrid.innerHTML = Array.from({ length: DAYS }, (_, i) => {
+        const d = i + 1;
+        const count = state.students.filter(st => st.days.includes(d)).length;
+        const cls = totalStudents > 0 && count === totalStudents
+          ? 'all-checked'
+          : (count > 0 ? 'partial' : '');
+        return `
+          <button class="qday-btn ${cls}" onclick="toggleDayForAll(${d})">
+            <span>يوم ${d} ${count === totalStudents && totalStudents > 0 ? '✓' : ''}</span>
+            <small>${count} / ${totalStudents}</small>
+          </button>
+        `;
+      }).join('');
+
+      const headRow = document.getElementById('tableHeadRow');
+      headRow.innerHTML = `
+        <th>#</th>
+        <th style="text-align:right; padding-right:11px;">اسم الطالب</th>
+        ${Array.from({ length: DAYS }, (_, i) => {
+          const d = i + 1;
+          return `<th class="day-th" onclick="toggleDayForAll(${d})" title="اضغط لتحديد أو إلغاء اليوم للجميع">يوم ${d}<small>الكل ✓</small></th>`;
+        }).join('')}
+        <th>المجموع</th>
+        <th class="no-print-col">بطاقته</th>
+      `;
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = state.students.map((st, idx) => {
+        const cnt = st.days.length;
+        const pillCls = cnt === DAYS ? 'full-days' : (cnt > 0 ? 'has-days' : '');
+        return `
+          <tr>
+            <td class="num-cell">${idx + 1}</td>
+            <td class="name-cell">${escapeHtml(st.name)}</td>
+            ${Array.from({ length: DAYS }, (_, i) => {
+              const d = i + 1;
+              const checked = st.days.includes(d);
+              return `
+                <td class="day-cell ${checked ? 'checked' : ''}" onclick="toggleStudentDay(${idx}, ${d})">
+                  <span class="check-circle">${checked ? '✓' : ''}</span>
+                </td>
+              `;
+            }).join('')}
+            <td class="total-cell"><span class="total-pill ${pillCls}">${cnt} / ${DAYS}</span></td>
+            <td class="action-cell no-print-col">
+              <button class="mini-dl-btn" onclick="downloadSingleIndividualCard(${idx})">تنزيل PNG</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const footRow = document.getElementById('tableFootRow');
+      let grandTotal = 0;
+      const dayCounts = Array.from({ length: DAYS }, (_, i) => {
+        const d = i + 1;
+        const c = state.students.filter(st => st.days.includes(d)).length;
+        grandTotal += c;
+        return `<td>${c}</td>`;
+      }).join('');
+
+      footRow.innerHTML = `
+        <td colspan="2" style="text-align:right; padding-right:11px;">إجمالي الحضور اليومي</td>
+        ${dayCounts}
+        <td>${grandTotal}</td>
+        <td class="no-print-col">—</td>
+      `;
+    }
+
+    // ===== دوال الرسم المشتركة (Canvas) =====
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+      ctx.lineTo(x + r, y + h);
+      ctx.arcTo(x, y + h, x, y + h - r, r);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+
+    function drawMakinEmblem(ctx, cx, cy, size) {
+      const s = size / 200;
+      ctx.save();
+      ctx.translate(cx - 100 * s, cy - 100 * s);
+      ctx.scale(s, s);
+
+      const navy = '#243b66';
+      const gold = '#e0be7c';
+
+      ctx.strokeStyle = navy;
+      ctx.lineWidth = 15;
+      ctx.lineCap = 'butt';
+      ctx.lineJoin = 'round';
+
+      const aTopLeft = Math.atan2(29.1 - 100, 87.5 - 100);
+      const aBotLeft = Math.atan2(166.76 - 100, 73.03 - 100);
+      ctx.beginPath();
+      ctx.moveTo(87.5, 56);
+      ctx.lineTo(87.5, 29.1);
+      ctx.arc(100, 100, 72, aTopLeft, aBotLeft, true);
+      ctx.stroke();
+
+      const aTopRight = Math.atan2(29.1 - 100, 112.5 - 100);
+      const aMidRightTop = Math.atan2(82.58 - 100, 169.86 - 100);
+      ctx.beginPath();
+      ctx.moveTo(112.5, 56);
+      ctx.lineTo(112.5, 29.1);
+      ctx.arc(100, 100, 72, aTopRight, aMidRightTop, false);
+      ctx.stroke();
+
+      const aMidRightBot = Math.atan2(117.42 - 100, 169.86 - 100);
+      const aBotRight = Math.atan2(166.76 - 100, 126.97 - 100);
+      ctx.beginPath();
+      ctx.arc(100, 100, 72, aMidRightBot, aBotRight, false);
+      ctx.stroke();
+
+      ctx.fillStyle = navy;
+      ctx.fillRect(30, 93.5, 38, 13);
+
+      ctx.beginPath();
+      ctx.lineWidth = 13;
+      ctx.arc(100, 100, 28, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = gold;
+      [
+        [100, 100, 14],
+        [172, 100, 8.2],
+        [89.5, 171.2, 8],
+        [110.5, 171.2, 8]
+      ].forEach(([x, y, r]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    // ===== 1) توليد صورة البطاقة الجماعية =====
+    function generateBoardImage() {
+      const place = getActivePlaceInfo();
+      const W = 1500;
+      const pad = 28;
+      const innerPad = 28;
+      const headerH = 176;
+      const metaH = 66;
+      const thH = 66;
+      const rowH = 70;
+      const footRowH = 60;
+      const footerH = 78;
+
+      const rowsCount = Math.max(state.students.length, 1);
+      const tableH = thH + rowsCount * rowH + footRowH;
+      const ch = headerH + 7 + metaH + innerPad + tableH + innerPad + footerH;
+      const H = ch + pad * 2;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.setAttribute('dir', 'rtl');
+
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const cw = W - pad * 2;
+      const radius = 26;
+
+      ctx.save();
+      drawRoundRect(ctx, pad, pad, cw, ch, radius);
+      ctx.clip();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(pad, pad, cw, ch);
+
+      const logoBoxW = 380;
+      const headerBottom = pad + headerH;
+
+      ctx.fillStyle = '#243b66';
+      ctx.fillRect(pad + logoBoxW, pad, cw - logoBoxW, headerH);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(pad, pad, logoBoxW, headerH);
+
+      ctx.fillStyle = '#cca45a';
+      ctx.fillRect(pad + logoBoxW, pad, 6, headerH);
+      ctx.fillRect(pad, headerBottom, cw, 7);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 50px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('بطاقة متابعة رجال الفجر', W - pad - 40, pad + 84);
+
+      ctx.fillStyle = '#e0be7c';
+      ctx.font = '700 31px Tajawal, Cairo, sans-serif';
+      ctx.fillText(place.subtitle, W - pad - 40, pad + 138);
+
+      drawMakinEmblem(ctx, pad + 290, pad + headerH / 2, 126);
+
+      ctx.fillStyle = '#243b66';
+      ctx.font = '800 26px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('مؤسسة', pad + 214, pad + 62);
+      ctx.fillText('صروح مكين', pad + 214, pad + 100);
+      ctx.fillText('التعليمية', pad + 214, pad + 138);
+
+      // شريط البيانات
+      const metaTop = headerBottom + 7;
+      ctx.fillStyle = '#f5f7fa';
+      ctx.fillRect(pad, metaTop, cw, metaH);
+      ctx.fillStyle = '#d5dfe9';
+      ctx.fillRect(pad, metaTop + metaH - 2, cw, 2);
+
+      const metaY = metaTop + 43;
+      ctx.font = '700 27px Cairo, Tajawal, sans-serif';
+      ctx.fillStyle = '#243b66';
+      ctx.textAlign = 'right';
+      ctx.fillText(`${place.label}: ${place.value}`, W - pad - 40, metaY);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`عدد الرجال: ${state.students.length}`, W / 2, metaY);
+
+      ctx.textAlign = 'left';
+      ctx.fillText(`المشرف: ${state.supervisor}`, pad + 40, metaY);
+
+      // الجدول
+      const tableTop = metaTop + metaH + innerPad;
+      const tableLeft = pad + innerPad;
+      const tableRight = W - pad - innerPad;
+      const tableW = tableRight - tableLeft;
+
+      const colNumW = 64;
+      const colTotalW = 120;
+      const colDayW = 85;
+      const colNameW = tableW - colNumW - colTotalW - colDayW * DAYS;
+
+      const xNumLeft = tableRight - colNumW;
+      const xNameLeft = xNumLeft - colNameW;
+
+      ctx.fillStyle = '#243b66';
+      ctx.fillRect(tableLeft, tableTop, tableW, thH);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 24px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('#', xNumLeft + colNumW / 2, tableTop + thH / 2);
+
+      ctx.textAlign = 'right';
+      ctx.fillText('اسم الطالب', xNumLeft - 18, tableTop + thH / 2);
+
+      ctx.textAlign = 'center';
+      ctx.font = '700 22px Cairo, Tajawal, sans-serif';
+      for (let d = 1; d <= DAYS; d++) {
+        const cx = xNameLeft - (d - 1) * colDayW - colDayW / 2;
+        ctx.fillText(`يوم ${d}`, cx, tableTop + thH / 2);
+      }
+
+      ctx.font = '700 23px Cairo, Tajawal, sans-serif';
+      ctx.fillText('المجموع', tableLeft + colTotalW / 2, tableTop + thH / 2);
+
+      state.students.forEach((st, idx) => {
+        const ry = tableTop + thH + idx * rowH;
+        ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f9fbfd';
+        ctx.fillRect(tableLeft, ry, tableW, rowH);
+
+        ctx.fillStyle = '#243b66';
+        ctx.font = '800 24px Cairo, Tajawal, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(idx + 1), xNumLeft + colNumW / 2, ry + rowH / 2);
+
+        let fontSize = 27;
+        ctx.font = `700 ${fontSize}px Tajawal, Cairo, sans-serif`;
+        while (ctx.measureText(st.name).width > colNameW - 32 && fontSize > 18) {
+          fontSize -= 1;
+          ctx.font = `700 ${fontSize}px Tajawal, Cairo, sans-serif`;
+        }
+        ctx.fillStyle = '#182433';
+        ctx.textAlign = 'right';
+        ctx.fillText(st.name, xNumLeft - 18, ry + rowH / 2);
+
+        for (let d = 1; d <= DAYS; d++) {
+          const cx = xNameLeft - (d - 1) * colDayW - colDayW / 2;
+          const cy = ry + rowH / 2;
+          const checked = st.days.includes(d);
+
+          if (checked) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+            ctx.fillStyle = '#def5e8';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#16794c';
+            ctx.stroke();
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(cx - 10, cy + 1);
+            ctx.lineTo(cx - 2, cy + 9);
+            ctx.lineTo(cx + 11, cy - 8);
+            ctx.lineWidth = 4.8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.strokeStyle = '#16794c';
+            ctx.stroke();
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = '#cbd6e2';
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        const cnt = st.days.length;
+        const pillW = 86;
+        const pillH = 38;
+        const px = tableLeft + (colTotalW - pillW) / 2;
+        const py = ry + (rowH - pillH) / 2;
+        drawRoundRect(ctx, px, py, pillW, pillH, 19);
+        ctx.fillStyle = cnt === DAYS ? '#cca45a' : (cnt > 0 ? '#e7f6ee' : '#eef2f6');
+        ctx.fill();
+
+        ctx.fillStyle = cnt === DAYS ? '#ffffff' : (cnt > 0 ? '#16794c' : '#5a6b78');
+        ctx.font = '800 22px Cairo, Tajawal, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${cnt}/${DAYS}`, tableLeft + colTotalW / 2, ry + rowH / 2 + 1);
+      });
+
+      const footY = tableTop + thH + rowsCount * rowH;
+      ctx.fillStyle = '#eef3f8';
+      ctx.fillRect(tableLeft, footY, tableW, footRowH);
+
+      ctx.fillStyle = '#243b66';
+      ctx.font = '800 23px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('إجمالي الحضور اليومي', tableRight - 18, footY + footRowH / 2);
+
+      let grand = 0;
+      ctx.textAlign = 'center';
+      for (let d = 1; d <= DAYS; d++) {
+        const c = state.students.filter(st => st.days.includes(d)).length;
+        grand += c;
+        const cx = xNameLeft - (d - 1) * colDayW - colDayW / 2;
+        ctx.fillText(String(c), cx, footY + footRowH / 2);
+      }
+      ctx.fillText(String(grand), tableLeft + colTotalW / 2, footY + footRowH / 2);
+
+      ctx.strokeStyle = '#cfd9e3';
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(tableLeft, tableTop, tableW, tableH);
+
+      for (let i = 0; i <= rowsCount; i++) {
+        const y = tableTop + thH + i * rowH;
+        ctx.beginPath();
+        ctx.moveTo(tableLeft, y);
+        ctx.lineTo(tableRight, y);
+        ctx.stroke();
+      }
+
+      const vLines = [xNumLeft, xNameLeft];
+      for (let d = 1; d <= DAYS; d++) vLines.push(xNameLeft - d * colDayW);
+      vLines.forEach((x, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(x, tableTop);
+        ctx.lineTo(x, idx === 0 ? footY : tableTop + tableH);
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = '#cca45a';
+      ctx.fillRect(tableLeft, tableTop + thH - 3, tableW, 3.5);
+
+      const footerTop = pad + ch - footerH;
+      ctx.fillStyle = '#f5f7fa';
+      ctx.fillRect(pad, footerTop, cw, footerH);
+      ctx.fillStyle = '#cfd9e3';
+      ctx.fillRect(pad, footerTop, cw, 2.5);
+
+      const fTextY = footerTop + footerH / 2 + 2;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#8f6c27';
+      ctx.font = '800 25px Cairo, Tajawal, sans-serif';
+      ctx.fillText('نصيحة:', W - pad - 40, fTextY);
+
+      const tipLabelW = ctx.measureText('نصيحة:').width;
+      ctx.fillStyle = '#1c2f52';
+      ctx.font = '700 24px Tajawal, Cairo, sans-serif';
+      ctx.fillText(state.tip, W - pad - 40 - tipLabelW - 10, fTextY);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#243b66';
+      ctx.font = '700 24px Cairo, Tajawal, sans-serif';
+      ctx.fillText(`المشرف: ${state.supervisor}`, pad + 40, fTextY);
+
+      ctx.restore();
+
+      drawRoundRect(ctx, pad, pad, cw, ch, radius);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#243b66';
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function exportGroupImage(triggerDownload) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      const dataUrl = generateBoardImage();
+      const img = document.getElementById('exportedImg');
+      const panel = document.getElementById('previewPanel');
+      img.src = dataUrl;
+      panel.classList.add('show');
+
+      if (triggerDownload) {
+        const place = getActivePlaceInfo();
+        const suffix = (place.rawVal || place.label).replace(/\s+/g, '_');
+        const link = document.createElement('a');
+        link.download = `بطاقة_متابعة_رجال_الفجر_${suffix}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        panel.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== 2) توليد صورة البطاقة الفردية لكل طالب =====
+    function generateIndividualCardDataUrl(student) {
+      const place = getActivePlaceInfo();
+      const W = 1400;
+      const H = 940;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      canvas.setAttribute('dir', 'rtl');
+
+      const ctx = canvas.getContext('2d');
+      ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      const pad = 24;
+      const cw = W - pad * 2;
+      const ch = H - pad * 2;
+      const radius = 26;
+
+      ctx.save();
+      drawRoundRect(ctx, pad, pad, cw, ch, radius);
+      ctx.clip();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(pad, pad, cw, ch);
+
+      const headerH = 190;
+      const logoBoxW = 390;
+      const headerBottom = pad + headerH;
+
+      ctx.fillStyle = '#243b66';
+      ctx.fillRect(pad + logoBoxW, pad, cw - logoBoxW, headerH);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(pad, pad, logoBoxW, headerH);
+
+      ctx.fillStyle = '#cca45a';
+      ctx.fillRect(pad + logoBoxW, pad, 6, headerH);
+      ctx.fillRect(pad, headerBottom, cw, 7);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 54px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('بطاقة رجل الفجر', W - pad - 44, pad + 92);
+
+      ctx.fillStyle = '#e0be7c';
+      ctx.font = '700 33px Tajawal, Cairo, sans-serif';
+      ctx.fillText('تحدي 10 أيام', W - pad - 44, pad + 150);
+
+      drawMakinEmblem(ctx, pad + 296, pad + headerH / 2, 134);
+
+      ctx.fillStyle = '#243b66';
+      ctx.font = '800 28px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('مؤسسة', pad + 216, pad + 66);
+      ctx.fillText('صروح مكين', pad + 216, pad + 106);
+      ctx.fillText('التعليمية', pad + 216, pad + 146);
+
+      // صف الاسم + (المسجد أو الحلقة)
+      const infoY = headerBottom + 96;
+
+      const nameRightX = W - pad - 44;
+      const nameLeftX = 640;
+      ctx.fillStyle = '#243b66';
+      ctx.font = '700 36px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('الاسم:', nameRightX, infoY);
+
+      const nameLabelW = ctx.measureText('الاسم:').width;
+      const nameLineRight = nameRightX - nameLabelW - 14;
+
+      ctx.save();
+      ctx.strokeStyle = '#8fa0b0';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(nameLeftX, infoY + 11);
+      ctx.lineTo(nameLineRight, infoY + 11);
+      ctx.stroke();
+      ctx.restore();
+
+      let nameFont = 38;
+      ctx.font = `700 ${nameFont}px Tajawal, Cairo, sans-serif`;
+      while (ctx.measureText(student.name).width > (nameLineRight - nameLeftX - 16) && nameFont > 24) {
+        nameFont -= 1;
+        ctx.font = `700 ${nameFont}px Tajawal, Cairo, sans-serif`;
+      }
+      ctx.fillStyle = '#182433';
+      ctx.textAlign = 'right';
+      ctx.fillText(student.name, nameLineRight - 8, infoY - 1);
+
+      // حقل المسجد أو الحلقة فقط
+      const placeRightX = 595;
+      const placeLeftX = pad + 44;
+      const placeLabelText = `${place.label}:`;
+      ctx.fillStyle = '#243b66';
+      ctx.font = '700 36px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(placeLabelText, placeRightX, infoY);
+
+      const placeLabelW = ctx.measureText(placeLabelText).width;
+      const placeLineRight = placeRightX - placeLabelW - 14;
+
+      ctx.save();
+      ctx.strokeStyle = '#8fa0b0';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(placeLeftX, infoY + 11);
+      ctx.lineTo(placeLineRight, infoY + 11);
+      ctx.stroke();
+      ctx.restore();
+
+      let placeFont = 36;
+      ctx.font = `700 ${placeFont}px Tajawal, Cairo, sans-serif`;
+      while (ctx.measureText(place.value).width > (placeLineRight - placeLeftX - 16) && placeFont > 22) {
+        placeFont -= 1;
+        ctx.font = `700 ${placeFont}px Tajawal, Cairo, sans-serif`;
+      }
+      ctx.fillStyle = '#182433';
+      ctx.textAlign = 'right';
+      ctx.fillText(place.value, placeLineRight - 8, infoY - 1);
+
+      // شبكة الأيام العشرة
+      const gridLeft = pad + 44;
+      const gridRight = W - pad - 44;
+      const gridW = gridRight - gridLeft;
+      const cols = 5;
+      const gapX = 22;
+      const gapY = 22;
+      const boxW = (gridW - gapX * (cols - 1)) / cols;
+      const boxH = 194;
+      const gridTop = infoY + 46;
+
+      for (let i = 0; i < DAYS; i++) {
+        const dayNum = i + 1;
+        const row = Math.floor(i / cols);
+        const colFromRight = i % cols;
+        const bx = gridRight - (colFromRight + 1) * boxW - colFromRight * gapX;
+        const by = gridTop + row * (boxH + gapY);
+        const isChecked = student.days.includes(dayNum);
+
+        drawRoundRect(ctx, bx, by, boxW, boxH, 16);
+        ctx.fillStyle = isChecked ? '#f2fbf6' : '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = isChecked ? 3.5 : 2.5;
+        ctx.strokeStyle = isChecked ? '#16794c' : '#cfd9e3';
+        ctx.stroke();
+
+        ctx.fillStyle = isChecked ? '#16794c' : '#243b66';
+        ctx.font = '700 28px Cairo, Tajawal, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`يوم ${dayNum}`, bx + boxW / 2, by + 44);
+
+        const ccx = bx + boxW / 2;
+        const ccy = by + 122;
+        const cr = 46;
+
+        if (isChecked) {
+          ctx.beginPath();
+          ctx.arc(ccx, ccy, cr, 0, Math.PI * 2);
+          ctx.fillStyle = '#def5e8';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#16794c';
+          ctx.stroke();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(ccx - 20, ccy + 2);
+          ctx.lineTo(ccx - 5, ccy + 18);
+          ctx.lineTo(ccx + 23, ccy - 16);
+          ctx.lineWidth = 9.5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#16794c';
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(ccx, ccy, cr, 0, Math.PI * 2);
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([7, 6]);
+          ctx.strokeStyle = '#c4d0dc';
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // التذييل
+      const footerH = 94;
+      const footerTop = pad + ch - footerH;
+      const footerTextY = footerTop + 58;
+
+      ctx.fillStyle = '#f5f7fa';
+      ctx.fillRect(pad, footerTop, cw, footerH);
+      ctx.fillStyle = '#cfd9e3';
+      ctx.fillRect(pad, footerTop, cw, 2.5);
+
+      const tipStartX = W - pad - 44;
+      ctx.fillStyle = '#8f6c27';
+      ctx.font = '800 28px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('نصيحة:', tipStartX, footerTextY);
+
+      const tipLabelW = ctx.measureText('نصيحة:').width;
+      ctx.fillStyle = '#1c2f52';
+      ctx.font = '700 27px Tajawal, Cairo, sans-serif';
+      ctx.fillText(state.tip, tipStartX - tipLabelW - 10, footerTextY);
+
+      const supRightX = 430;
+      const supLeftX = pad + 44;
+      ctx.fillStyle = '#243b66';
+      ctx.font = '700 28px Cairo, Tajawal, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('المشرف:', supRightX, footerTextY);
+
+      const supLabelW = ctx.measureText('المشرف:').width;
+      const supLineRight = supRightX - supLabelW - 10;
+
+      ctx.save();
+      ctx.strokeStyle = '#8fa0b0';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(supLeftX, footerTextY + 9);
+      ctx.lineTo(supLineRight, footerTextY + 9);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#182433';
+      ctx.font = '700 29px Tajawal, Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.supervisor, (supLeftX + supLineRight) / 2, footerTextY - 1);
+
+      ctx.restore();
+
+      drawRoundRect(ctx, pad, pad, cw, ch, radius);
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#243b66';
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function updateSingleIndividualCard(idx) {
+      const student = state.students[idx];
+      if (!student) return;
+      const img = document.getElementById(`preview-${idx}`);
+      const count = document.getElementById(`count-${idx}`);
+      if (img) img.src = generateIndividualCardDataUrl(student);
+      if (count) count.textContent = `${student.days.length} / ${DAYS} أيام`;
+
+      for (let d = 1; d <= DAYS; d++) {
+        const btn = document.getElementById(`cday-${idx}-${d}`);
+        if (btn) btn.classList.toggle('active', student.days.includes(d));
+      }
+    }
+
+    function renderAllIndividualCards() {
+      const grid = document.getElementById('cardsGrid');
+      grid.innerHTML = state.students.map((student, idx) => `
+        <div class="student-box">
+          <div class="student-head">
+            <span class="student-name">${escapeHtml(student.name)}</span>
+            <span class="days-count" id="count-${idx}">${student.days.length} / ${DAYS} أيام</span>
+          </div>
+
+          <div class="preview-wrap">
+            <img class="preview-img" id="preview-${idx}" alt="بطاقة ${escapeHtml(student.name)}" />
+          </div>
+
+          <div class="day-toggles" title="تبديل علامة الصح (يتزامن فوراً مع الجدول الجماعي)">
+            ${Array.from({ length: DAYS }, (_, i) => {
+              const d = i + 1;
+              const active = student.days.includes(d) ? 'active' : '';
+              return `<button class="day-btn ${active}" id="cday-${idx}-${d}" onclick="toggleStudentDay(${idx}, ${d})">${d}</button>`;
+            }).join('')}
+          </div>
+
+          <button class="btn btn-green" style="width:100%;" onclick="downloadSingleIndividualCard(${idx})">
+            تنزيل بطاقة ${escapeHtml(student.name)} (PNG)
+          </button>
+          <span class="hint">أو اضغط مطولاً على الصورة لحفظها مباشرة على الهاتف</span>
+        </div>
+      `).join('');
+
+      state.students.forEach((_, idx) => updateSingleIndividualCard(idx));
+      cardsRenderedOnce = true;
+    }
+
+    function downloadSingleIndividualCard(idx) {
+      const student = state.students[idx];
+      if (!student) return;
+      const link = document.createElement('a');
+      const safeName = student.name.replace(/\s+/g, '_');
+      link.download = `بطاقة_رجل_الفجر_${safeName}.png`;
+      link.href = generateIndividualCardDataUrl(student);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function downloadAllIndividualCards() {
+      state.students.forEach((_, idx) => {
+        setTimeout(() => downloadSingleIndividualCard(idx), idx * 350);
+      });
+    }
+
+    async function init() {
+      loadState();
+      syncControlsFromState();
+      if (document.fonts && document.fonts.load) {
+        try {
+          await Promise.all([
+            document.fonts.load('800 40px Cairo', 'بطاقة متابعة رجال الفجر مؤسسة صروح مكين'),
+            document.fonts.load('700 36px Tajawal', 'أحمد قشلوعة زيد بن حارثة بشر الطه')
+          ]);
+          await document.fonts.ready;
+        } catch (e) {}
+      }
+      renderGroupView();
+    }
+
+    init();
+  </script>
+
+</body>
+</html>
